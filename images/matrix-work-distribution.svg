@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title description">
+  <title id="title">CUDA matrix work distribution at pivot k equals one</title>
+  <desc id="description">A five by five matrix shows the completed region, pivot row, zeroed entries, and trailing matrix. Trailing rows 2 and 4 are assigned to blue Block 0; row 3 is assigned to teal Block 1. Threads within each block update columns in parallel using the displayed grid-stride indexing.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="570" fill="#FFFFFF"/>
+  <text class="font" x="32" y="40" fill="#0F172A" font-size="22" font-weight="600">CUDA matrix work distribution</text>
+  <text class="font" x="32" y="64" fill="#475569" font-size="14">Matrix state at pivot k = 1</text>
+
+  <!-- Matrix -->
+  <rect x="28" y="82" width="430" height="444" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text class="font" x="54" y="112" fill="#0F172A" font-size="16" font-weight="600">Trailing matrix update</text>
+
+  <g class="font" fill="#475569" font-size="12" font-weight="500" text-anchor="middle">
+    <text x="97" y="143">0</text><text x="167" y="143">1</text>
+    <text x="237" y="143">2</text><text x="307" y="143">3</text><text x="377" y="143">4</text>
+    <text x="48" y="177">0</text><text x="48" y="235">1</text>
+    <text x="48" y="293">2</text><text x="48" y="351">3</text><text x="48" y="409">4</text>
+  </g>
+
+  <g class="font" font-size="15" font-weight="600" text-anchor="middle">
+    <!-- Completed region -->
+    <rect x="64" y="151" width="66" height="52" rx="7" fill="#64748B"/><text x="97" y="183" fill="#FFFFFF">C</text>
+    <rect x="134" y="151" width="66" height="52" rx="7" fill="#64748B"/><text x="167" y="183" fill="#FFFFFF">C</text>
+    <rect x="204" y="151" width="66" height="52" rx="7" fill="#64748B"/><text x="237" y="183" fill="#FFFFFF">C</text>
+    <rect x="274" y="151" width="66" height="52" rx="7" fill="#64748B"/><text x="307" y="183" fill="#FFFFFF">C</text>
+    <rect x="344" y="151" width="66" height="52" rx="7" fill="#64748B"/><text x="377" y="183" fill="#FFFFFF">C</text>
+
+    <!-- Pivot row -->
+    <rect x="64" y="209" width="66" height="52" rx="7" fill="#64748B"/><text x="97" y="241" fill="#FFFFFF">C</text>
+    <rect x="134" y="209" width="66" height="52" rx="7" fill="#B45309"/><text x="167" y="241" fill="#FFFFFF">P</text>
+    <rect x="204" y="209" width="66" height="52" rx="7" fill="#475569"/><text x="237" y="241" fill="#FFFFFF">R</text>
+    <rect x="274" y="209" width="66" height="52" rx="7" fill="#475569"/><text x="307" y="241" fill="#FFFFFF">R</text>
+    <rect x="344" y="209" width="66" height="52" rx="7" fill="#475569"/><text x="377" y="241" fill="#FFFFFF">R</text>
+
+    <!-- Row 2: Block 0 -->
+    <rect x="64" y="267" width="66" height="52" rx="7" fill="#64748B"/><text x="97" y="299" fill="#FFFFFF">0</text>
+    <rect x="134" y="267" width="66" height="52" rx="7" fill="#64748B"/><text x="167" y="299" fill="#FFFFFF">0</text>
+    <rect x="204" y="267" width="66" height="52" rx="7" fill="#2563EB"/><text x="237" y="299" fill="#FFFFFF">T</text>
+    <rect x="274" y="267" width="66" height="52" rx="7" fill="#2563EB"/><text x="307" y="299" fill="#FFFFFF">T</text>
+    <rect x="344" y="267" width="66" height="52" rx="7" fill="#2563EB"/><text x="377" y="299" fill="#FFFFFF">T</text>
+
+    <!-- Row 3: Block 1 -->
+    <rect x="64" y="325" width="66" height="52" rx="7" fill="#64748B"/><text x="97" y="357" fill="#FFFFFF">0</text>
+    <rect x="134" y="325" width="66" height="52" rx="7" fill="#64748B"/><text x="167" y="357" fill="#FFFFFF">0</text>
+    <rect x="204" y="325" width="66" height="52" rx="7" fill="#0D9488"/><text x="237" y="357" fill="#FFFFFF">T</text>
+    <rect x="274" y="325" width="66" height="52" rx="7" fill="#0D9488"/><text x="307" y="357" fill="#FFFFFF">T</text>
+    <rect x="344" y="325" width="66" height="52" rx="7" fill="#0D9488"/><text x="377" y="357" fill="#FFFFFF">T</text>
+
+    <!-- Row 4: Block 0 -->
+    <rect x="64" y="383" width="66" height="52" rx="7" fill="#64748B"/><text x="97" y="415" fill="#FFFFFF">0</text>
+    <rect x="134" y="383" width="66" height="52" rx="7" fill="#64748B"/><text x="167" y="415" fill="#FFFFFF">0</text>
+    <rect x="204" y="383" width="66" height="52" rx="7" fill="#2563EB"/><text x="237" y="415" fill="#FFFFFF">T</text>
+    <rect x="274" y="383" width="66" height="52" rx="7" fill="#2563EB"/><text x="307" y="415" fill="#FFFFFF">T</text>
+    <rect x="344" y="383" width="66" height="52" rx="7" fill="#2563EB"/><text x="377" y="415" fill="#FFFFFF">T</text>
+  </g>
+
+  <g class="font" font-size="12" font-weight="500">
+    <rect x="54" y="466" width="14" height="14" rx="3" fill="#64748B"/><text x="75" y="478" fill="#334155">Completed / zeroed</text>
+    <rect x="207" y="466" width="14" height="14" rx="3" fill="#B45309"/><text x="228" y="478" fill="#334155">Pivot</text>
+    <rect x="288" y="466" width="14" height="14" rx="3" fill="#475569"/><text x="309" y="478" fill="#334155">Pivot row</text>
+    <rect x="54" y="493" width="14" height="14" rx="3" fill="#2563EB"/><text x="75" y="505" fill="#334155">Block 0 (rows 2, 4, …)</text>
+    <rect x="230" y="493" width="14" height="14" rx="3" fill="#0D9488"/><text x="251" y="505" fill="#334155">Block 1 (row 3, …)</text>
+  </g>
+
+  <!-- Mapping panel -->
+  <rect x="480" y="82" width="492" height="444" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text class="font" x="506" y="112" fill="#0F172A" font-size="16" font-weight="600">CUDA mapping</text>
+  <text class="font" x="506" y="140" fill="#334155" font-size="13" font-weight="500">Rows → blocks · columns → threads</text>
+
+  <rect x="506" y="157" width="440" height="95" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="506" y="157" width="7" height="95" rx="3" fill="#2563EB"/>
+  <text class="font" x="528" y="181" fill="#2563EB" font-size="14" font-weight="600">Block 0 · rows 2, 4, …</text>
+  <rect x="528" y="193" width="120" height="34" rx="6" fill="#2563EB"/>
+  <rect x="660" y="193" width="120" height="34" rx="6" fill="#2563EB"/>
+  <rect x="792" y="193" width="132" height="34" rx="6" fill="#2563EB"/>
+  <text class="font" x="588" y="215" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">T0: col 2</text>
+  <text class="font" x="720" y="215" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">T1: col 3</text>
+  <text class="font" x="858" y="215" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">T0: col 4 next stride</text>
+
+  <rect x="506" y="264" width="440" height="95" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="506" y="264" width="7" height="95" rx="3" fill="#0D9488"/>
+  <text class="font" x="528" y="288" fill="#0D9488" font-size="14" font-weight="600">Block 1 · row 3, …</text>
+  <rect x="528" y="300" width="120" height="34" rx="6" fill="#0D9488"/>
+  <rect x="660" y="300" width="120" height="34" rx="6" fill="#0D9488"/>
+  <rect x="792" y="300" width="132" height="34" rx="6" fill="#0D9488"/>
+  <text class="font" x="588" y="322" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">T0: col 2</text>
+  <text class="font" x="720" y="322" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">T1: col 3</text>
+  <text class="font" x="858" y="322" fill="#FFFFFF" font-size="12" font-weight="500" text-anchor="middle">T0: col 4 next stride</text>
+
+  <text class="mono" x="506" y="393" fill="#334155" font-size="12">i = k + 1 + blockIdx.x;  i += gridDim.x</text>
+  <text class="mono" x="506" y="417" fill="#334155" font-size="12">j = k + 1 + threadIdx.x;  j += blockDim.x</text>
+  <text class="font" x="506" y="457" fill="#475569" font-size="13">Grid-stride loops process additional rows and columns.</text>
+
+  <path d="M458 304 H473" stroke="#64748B" stroke-width="1.7" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,7 @@
+*.exe
+*.o
+*.out
+*.log
+results_a100_*.csv
+best_grid_a100_*.txt
+.DS_Store
