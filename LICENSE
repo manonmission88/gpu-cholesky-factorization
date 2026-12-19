@@ -2,14 +2,8 @@ Copyright (c) 2026 Manish Niure
 
 All Rights Reserved.
 
-No part of this repository, including but not limited to its source code,
-documentation, images, and benchmark results, may be copied, reproduced,
-distributed, published, modified, adapted, sublicensed, or used for
-commercial purposes without prior written permission from the copyright holder.
+This project was developed as part of graduate coursework at Texas A&M University. The original starter code was provided by the course instructor and remains the property of its respective copyright holder.
 
-The repository may be viewed for personal reference. No license or right is
-granted by implication, estoppel, or otherwise.
+The parallel CUDA implementation, modifications, documentation, visualizations, and experimental results are my original contributions. All rights to these contributions are reserved. No permission to copy, modify, or distribute these contributions is granted without prior written permission, except as permitted by law.
 
-This project was developed as part of graduate coursework at Texas A&M
-University and is not an official publication or product of Texas A&M
-University. NVIDIA, CUDA, and A100 are trademarks of their respective owners.
+This notice does not claim ownership of the instructor-provided starter code or other third-party materials.
